@@ -1,6 +1,7 @@
 // Login.js:
 import React, { useState } from "react";
 import { Form, Button, Container, Alert } from "react-bootstrap";
+import {login} from '../services/api/login'
 import "./Login.css";
 
 function Login() {
@@ -18,7 +19,7 @@ function Login() {
         return newErrors;
     };
 
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault();
         const formErrors = validateForm();
         if (Object.keys(formErrors).length > 0) {
@@ -26,7 +27,13 @@ function Login() {
         } else {
             setErrors({});
             console.log('Login attempted with:', { email, password });
-            // Here you would typically send a request to your server
+            try {
+                const userData = await login(email, password);
+                console.log('Login successful:', userData);
+                // Here you would typically store the user data and redirect
+            } catch (error) {
+                setErrors({ form: 'Login failed. Please try again.' });
+            }
         }
     };
 
